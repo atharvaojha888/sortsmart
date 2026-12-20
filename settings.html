@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Manage your SortSmart AI appearance, regional preferences, scan history and privacy settings.">
+  <title>Settings | SortSmart AI</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+
+  <script src="js/common.js" defer></script>
+  <script src="js/settings.js" defer></script>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main class="settings-page">
+
+    <!-- SETTINGS HERO -->
+    <section class="settings-hero settings-hero-layout">
+
+      <div class="settings-hero-content">
+        <span class="settings-eyebrow">YOUR WORKSPACE · CONFIGURATION</span>
+        <h1>Settings & <span>preferences.</span></h1>
+        <p>
+          Configure your SortSmart experience, manage your saved activity
+          and stay in control of your data.
+        </p>
+
+        <div class="settings-hero-meta">
+          <span>PERSONAL PREFERENCES</span>
+          <span>DATA & PRIVACY</span>
+        </div>
+      </div>
+
+      <div class="settings-hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=85"
+          alt="Modern computer workspace representing digital settings and control"
+          loading="eager"
+        >
+
+        <div class="settings-visual-overlay">
+          <span>YOUR SORTSMART WORKSPACE</span>
+          <h2>Everything<br>in your control.</h2>
+        </div>
+
+        <div class="settings-visual-badge">
+          <span>✳</span>
+          Personalise your experience
+        </div>
+      </div>
+
+    </section>
+
+    <div class="settings-content">
+
+      <!-- APPEARANCE -->
+      <section class="settings-group settings-panel">
+        <div class="settings-panel-heading">
+          <div class="settings-icon">◐</div>
+          <div>
+            <span class="settings-kicker">DISPLAY</span>
+            <h2>Appearance</h2>
+            <p>Shape the visual experience to suit your preference.</p>
+          </div>
+        </div>
+
+        <div class="settings-option">
+          <div class="settings-option-copy">
+            <h3>Dark Mode</h3>
+            <p>Switch between light and dark appearance.</p>
+          </div>
+
+          <button
+            class="btn btn-outline"
+            type="button"
+            data-theme-toggle
+            aria-label="Switch colour theme">
+            Toggle Theme
+          </button>
+        </div>
+      </section>
+
+      <!-- REGIONAL PREFERENCES -->
+      <section class="settings-group settings-panel">
+        <div class="settings-panel-heading">
+          <div class="settings-icon">◎</div>
+          <div>
+            <span class="settings-kicker">LOCALISATION</span>
+            <h2>Regional preferences</h2>
+            <p>Set the regional preferences used by your experience.</p>
+          </div>
+        </div>
+
+        <div class="settings-preference-grid">
+          <div class="form-group settings-form-group">
+            <label for="regionSelect">Region</label>
+            <select id="regionSelect" name="region">
+              <option value="IN">India</option>
+              <option value="US">United States</option>
+              <option value="GB">United Kingdom</option>
+              <option value="BD">Bangladesh</option>
+              <option value="OTHER">Other</option>
+            </select>
+          </div>
+
+          <div class="form-group settings-form-group">
+            <label for="currencySelect">Currency</label>
+            <select id="currencySelect" name="currency">
+              <option value="INR">Indian Rupee (INR)</option>
+              <option value="USD">US Dollar (USD)</option>
+              <option value="GBP">British Pound (GBP)</option>
+              <option value="BDT">Bangladeshi Taka (BDT)</option>
+              <option value="EUR">Euro (EUR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="settings-save-row">
+          <p>Preferences are saved in this browser.</p>
+          <button class="btn" id="saveSettings" type="button">
+            Save preferences →
+          </button>
+        </div>
+
+        <p id="settingsMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- PRIVACY AND DATA -->
+      <section class="settings-group settings-panel data-management-section">
+
+        <div class="settings-panel-heading">
+          <div class="settings-icon">⌑</div>
+          <div>
+            <span class="settings-kicker">DATA & PRIVACY</span>
+            <h2>Privacy and data management</h2>
+            <p>
+              Review your saved scanning activity and manage your local records.
+            </p>
+          </div>
+        </div>
+
+        <div class="settings-subheading">
+          <h3>Storage overview</h3>
+          <p>A snapshot of your recorded scanning activity.</p>
+        </div>
+
+        <div class="dashboard-stats settings-stats">
+          <article class="stat-card">
+            <span class="settings-stat-label">TOTAL SCANS</span>
+            <h3>Total Scans</h3>
+            <p id="settingsTotalScans">0</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="settings-stat-label">CATEGORIES</span>
+            <h3>Categories Identified</h3>
+            <p id="settingsCategories">0</p>
+          </article>
+
+          <article class="stat-card">
+            <span class="settings-stat-label">RECENT ACTIVITY</span>
+            <h3>Recent Records</h3>
+            <p id="settingsRecentRecords">0</p>
+          </article>
+        </div>
+
+        <div class="settings-subheading settings-activity-heading">
+          <h3>Recent scan activity</h3>
+          <p>Your five most recent item scans.</p>
+        </div>
+
+        <div class="settings-history-container" id="settingsRecentScans">
+          <p>No recent scans available.</p>
+        </div>
+
+        <div class="settings-option settings-action-row">
+          <div class="settings-option-copy">
+            <h3>Export scan history</h3>
+            <p>Download a JSON backup of your saved scan records.</p>
+          </div>
+
+          <button class="btn btn-primary" id="exportScanData" type="button">
+            Export data ↓
+          </button>
+        </div>
+
+        <div class="settings-option settings-action-row settings-danger-row">
+          <div class="settings-option-copy">
+            <h3>Clear scan history</h3>
+            <p>
+              Permanently delete saved scan records from this browser.
+            </p>
+          </div>
+
+          <button class="btn btn-outline" id="clearScanData" type="button">
+            Clear history
+          </button>
+        </div>
+
+        <div class="settings-privacy-note">
+          <span class="settings-privacy-symbol">i</span>
+          <div>
+            <h3>How your data is handled</h3>
+            <p>
+              Your scan history is stored in this browser's local storage.
+              This version of SortSmart does not send scan history to a
+              SortSmart server.
+            </p>
+          </div>
+        </div>
+
+        <p id="dataSettingsMessage" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- PREFERENCES INFORMATION -->
+      <section class="settings-about">
+        <span class="settings-about-mark">✳</span>
+        <div>
+          <span class="settings-kicker">SORTSMART PREFERENCES</span>
+          <h2>Your experience, your control.</h2>
+          <p>
+            Your region, currency and scan history preferences are saved
+            locally in this browser. SortSmart currently uses English
+            as its interface language.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

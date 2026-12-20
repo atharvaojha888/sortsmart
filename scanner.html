@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Identify household waste materials and explore responsible disposal guidance with SortSmart AI.">
+  <title>AI Scanner | SortSmart AI</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+
+  <script src="js/common.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@0.8/dist/teachablemachine-image.min.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <div data-site-header></div>
+
+  <main class="scanner-page">
+
+    <!-- SCANNER HERO -->
+    <section class="scanner-hero">
+      <div class="scanner-inner">
+
+        <div class="scanner-copy">
+          <span class="eyebrow">SORTSMART INTELLIGENCE / IMAGE ANALYSIS</span>
+
+          <h1>Understand what<br><span>you're throwing away.</span></h1>
+
+          <p>
+            Identify household waste materials with AI-powered image
+            classification and discover practical disposal guidance.
+          </p>
+
+          <div class="scanner-highlights">
+            <span>✓ Seven waste categories</span>
+            <span>✓ Image-based recognition</span>
+            <span>✓ Practical guidance</span>
+          </div>
+        </div>
+
+        <div class="scanner-hero-visual">
+          <img
+            src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1100&q=85"
+            alt="Close-up of advanced electronic technology"
+            loading="eager"
+          >
+
+          <div class="scanner-visual-overlay">
+            <span class="scanner-visual-symbol">✦</span>
+            <div>
+              <strong>Intelligent Recognition</strong>
+              <small>Image analysis powered by AI</small>
+            </div>
+          </div>
+
+          <div class="scanner-visual-label">
+            <span class="scanner-pulse"></span>
+            IMAGE INTELLIGENCE
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCANNER WORKSPACE -->
+    <section class="scanner-workspace">
+
+      <div class="scanner-workspace-heading">
+        <div>
+          <span class="section-eyebrow">IMAGE CLASSIFICATION</span>
+          <h2>Analyse an item</h2>
+          <p>Upload an image to begin the identification process.</p>
+        </div>
+        <span class="scanner-engine-status">AI SCANNER</span>
+      </div>
+
+      <div class="scanner-container">
+
+        <div class="scanner-box">
+          <div class="scanner-card-heading">
+            <div class="scanner-card-icon">✦</div>
+            <div>
+              <h3>Upload an image</h3>
+              <p>Choose a household item to analyse.</p>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="imageInput">Select item image</label>
+            <input
+              type="file"
+              id="imageInput"
+              accept="image/jpeg,image/png,image/webp"
+            >
+          </div>
+
+          <div id="imagePreview" class="image-preview">
+            <img
+              id="previewImage"
+              class="preview-image"
+              alt="Preview of the selected household item"
+              hidden
+            >
+            <div class="scanner-empty-state">
+              <span>＋</span>
+              <strong>Your image preview will appear here</strong>
+              <small>JPG · PNG · WEBP</small>
+            </div>
+          </div>
+
+          <button class="btn" id="analyzeBtn" type="button" disabled>
+            Loading SortSmart AI...
+          </button>
+
+          <p class="scanner-note">
+            For reliable predictions, use a clear image with the item
+            visible and good lighting. Webcam access is not required.
+          </p>
+        </div>
+
+        <section id="result" class="scanner-result" aria-live="polite">
+          <div class="result-placeholder">
+            <span>✧</span>
+            <h3>Recognition results</h3>
+            <p>
+              Your predicted category and disposal guidance
+              will appear here after analysis.
+            </p>
+          </div>
+        </section>
+
+      </div>
+    </section>
+
+    <!-- RECOGNITION CATEGORIES -->
+    <section class="scanner-categories">
+      <div class="scanner-section-heading">
+        <span class="section-eyebrow">CLASSIFICATION RANGE</span>
+        <h2>Seven categories. One smarter approach.</h2>
+        <p>SortSmart's current model recognises these waste categories.</p>
+      </div>
+
+      <div class="category-list">
+        <span>Cardboard</span>
+        <span>Paper</span>
+        <span>Glass</span>
+        <span>Metal</span>
+        <span>Plastic</span>
+        <span>Organic</span>
+        <span>Trash</span>
+      </div>
+
+      <p class="scanner-disclaimer">
+        AI predictions are estimates, not guarantees. Check the actual
+        material and local waste-management instructions before disposal.
+      </p>
+    </section>
+
+  </main>
+
+  <div data-site-footer></div>
+</body>
+</html>

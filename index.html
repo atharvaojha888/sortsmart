@@ -1,0 +1,440 @@
+
+                 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="SortSmart AI — intelligent household waste recognition, practical recycling guidance and environmental insights.">
+  <meta name="theme-color" content="#f5faf6">
+
+  <title>SortSmart AI | Think Smarter. Waste Better.</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/home-premium.css">
+</head>
+
+<body class="home-page">
+
+  <div data-site-header></div>
+
+  <main class="ss-home">
+
+    <!-- HERO -->
+    <section class="ss-hero">
+      <div class="ss-hero-orb ss-orb-one"></div>
+      <div class="ss-hero-orb ss-orb-two"></div>
+
+      <div class="ss-container ss-hero-grid">
+
+        <div class="ss-hero-copy">
+          <div class="ss-kicker">
+            <span class="ss-live-dot"></span>
+            INTELLIGENCE FOR A BETTER PLANET
+          </div>
+
+          <h1>
+            Waste less.<br>
+            <span>Understand more.</span>
+          </h1>
+
+          <p>
+            Meet a smarter way to understand everyday waste.
+            Identify household materials with AI, discover
+            disposal guidance and turn small decisions into
+            informed choices.
+          </p>
+
+          <div class="ss-hero-actions">
+            <a href="scanner.html" class="ss-btn ss-btn-primary">
+              Explore AI Scanner <span>↗</span>
+            </a>
+            <a href="#ss-explorer" class="ss-btn ss-btn-outline">
+              Explore materials
+            </a>
+          </div>
+
+          <div class="ss-hero-proof">
+            <span>✦ Image recognition</span>
+            <span>◈ Seven waste categories</span>
+            <span>↗ Practical guidance</span>
+          </div>
+        </div>
+
+        <div class="ss-hero-art">
+          <div class="ss-art-backdrop"></div>
+
+          <div class="ss-photo-frame">
+            <img
+              src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1100&q=90"
+              alt="Recyclable materials arranged for sorting"
+              fetchpriority="high"
+            >
+
+            <div class="ss-photo-caption">
+              <span>THE SMARTER CYCLE</span>
+              <strong>Every item has a story.</strong>
+            </div>
+          </div>
+
+          <div class="ss-float-card ss-float-top">
+            <span class="ss-float-icon">✦</span>
+            <div>
+              <strong>AI Recognition</strong>
+              <small>Image-based identification</small>
+            </div>
+          </div>
+
+          <div class="ss-float-card ss-float-bottom">
+            <span class="ss-float-icon">♻</span>
+            <div>
+              <strong>Think circular.</strong>
+              <small>Make informed choices.</small>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="ss-scroll-hint">
+        <span></span> DISCOVER SORTSMART
+      </div>
+    </section>
+
+    <!-- PLATFORM STRIP -->
+    <section class="ss-platform-strip">
+      <div class="ss-container ss-platform-grid">
+        <div>
+          <strong>01</strong>
+          <span>Identify</span>
+        </div>
+        <div>
+          <strong>02</strong>
+          <span>Understand</span>
+        </div>
+        <div>
+          <strong>03</strong>
+          <span>Make better choices</span>
+        </div>
+        <div class="ss-platform-note">
+          A smarter approach to everyday waste.
+        </div>
+      </div>
+    </section>
+
+    <!-- MATERIAL EXPLORER -->
+    <section class="ss-section" id="ss-explorer">
+      <div class="ss-container">
+
+        <div class="ss-section-heading ss-heading-split">
+          <div>
+            <span class="ss-eyebrow">THE MATERIAL LIBRARY / 01</span>
+            <h2>Know what you're<br><span>throwing away.</span></h2>
+          </div>
+          <p>
+            Explore the materials around you. Select a category
+            to discover useful information and smarter handling tips.
+          </p>
+        </div>
+
+        <div class="ss-explorer">
+          <div class="ss-material-list" role="tablist" aria-label="Waste materials">
+
+            <button class="ss-material-tab active" data-material="cardboard" role="tab" aria-selected="true">
+              <span>01</span> Cardboard <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="paper" role="tab" aria-selected="false">
+              <span>02</span> Paper <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="glass" role="tab" aria-selected="false">
+              <span>03</span> Glass <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="metal" role="tab" aria-selected="false">
+              <span>04</span> Metal <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="plastic" role="tab" aria-selected="false">
+              <span>05</span> Plastic <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="organic" role="tab" aria-selected="false">
+              <span>06</span> Organic <b>↗</b>
+            </button>
+
+            <button class="ss-material-tab" data-material="trash" role="tab" aria-selected="false">
+              <span>07</span> General waste <b>↗</b>
+            </button>
+
+          </div>
+
+          <div class="ss-material-detail" aria-live="polite">
+            <div class="ss-material-image">
+              <img id="ss-material-image"
+                src="https://images.unsplash.com/photo-1605600659873-d808a13e4d9a?auto=format&fit=crop&w=1000&q=85"
+                alt="Cardboard recycling materials">
+              <span class="ss-image-tag" id="ss-material-tag">MATERIAL 01 / 07</span>
+            </div>
+
+            <div class="ss-material-info">
+              <span class="ss-eyebrow">EXPLORE THE MATERIAL</span>
+              <h3 id="ss-material-title">Cardboard</h3>
+              <p id="ss-material-description">
+                Cardboard is commonly used in packaging.
+                Clean, dry cardboard may be accepted by local recycling programmes.
+              </p>
+
+              <div class="ss-material-tip">
+                <span>SMARTER NEXT STEP</span>
+                <strong id="ss-material-tip">
+                  Keep cardboard clean and dry before recycling.
+                </strong>
+              </div>
+
+              <a href="guide.html" class="ss-text-link">
+                Explore disposal guidance ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- AI FEATURE -->
+    <section class="ss-ai-section">
+      <div class="ss-container ss-ai-grid">
+
+        <div class="ss-ai-visual">
+          <div class="ss-ai-image">
+            <img
+              src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=85"
+              alt="Different recyclable materials"
+              loading="lazy"
+            >
+          </div>
+
+          <div class="ss-ai-overlay">
+            <span class="ss-ai-spark">✦</span>
+            <div>
+              <strong>SortSmart Vision</strong>
+              <small>AI-powered image recognition</small>
+            </div>
+            <span class="ss-ai-indicator"></span>
+          </div>
+        </div>
+
+        <div class="ss-ai-copy">
+          <span class="ss-eyebrow">INTELLIGENCE IN ACTION / 02</span>
+          <h2>See an item.<br><span>Understand it.</span></h2>
+
+          <p>
+            SortSmart AI uses an image recognition model to
+            analyse household item photographs and predict
+            their waste categories.
+          </p>
+
+          <div class="ss-ai-points">
+            <div><span>01</span> Upload a household item photograph</div>
+            <div><span>02</span> Receive a predicted waste category</div>
+            <div><span>03</span> Explore relevant disposal guidance</div>
+          </div>
+
+          <a href="scanner.html" class="ss-btn ss-btn-primary">
+            Try the AI Scanner ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PERSONAL ACTIVITY -->
+    <section class="ss-section ss-activity-section">
+      <div class="ss-container">
+
+        <div class="ss-section-heading">
+          <span class="ss-eyebrow">YOUR SORTSMART ACTIVITY / 03</span>
+          <h2>Your progress, <span>in perspective.</span></h2>
+          <p>
+            A snapshot of your recorded activity on this device.
+            These figures come from your local SortSmart scan history.
+          </p>
+        </div>
+
+        <div class="ss-stats-grid">
+          <article class="ss-stat-card">
+            <span class="ss-stat-icon">◈</span>
+            <span class="ss-stat-label">TOTAL SCANS</span>
+            <strong id="ss-total-scans">0</strong>
+            <small>Recorded scans</small>
+          </article>
+
+          <article class="ss-stat-card">
+            <span class="ss-stat-icon">✦</span>
+            <span class="ss-stat-label">CATEGORIES FOUND</span>
+            <strong id="ss-categories-found">0</strong>
+            <small>Different categories</small>
+          </article>
+
+          <article class="ss-stat-card">
+            <span class="ss-stat-icon">◎</span>
+            <span class="ss-stat-label">MOST SCANNED</span>
+            <strong class="ss-stat-word" id="ss-most-scanned">—</strong>
+            <small>Based on recorded scans</small>
+          </article>
+
+          <article class="ss-stat-card">
+            <span class="ss-stat-icon">↗</span>
+            <span class="ss-stat-label">LATEST ACTIVITY</span>
+            <strong class="ss-stat-word" id="ss-latest-scan">—</strong>
+            <small>Most recent category</small>
+          </article>
+        </div>
+
+        <div class="ss-activity-bottom">
+          <div>
+            <strong>Want to explore your progress in more detail?</strong>
+            <p>Visit your Green Impact Dashboard for your recorded activity.</p>
+          </div>
+          <a href="dashboard.html" class="ss-btn ss-btn-outline">
+            Open Dashboard ↗
+          </a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- KNOWLEDGE HUB -->
+    <section class="ss-knowledge-section">
+      <div class="ss-container">
+
+        <div class="ss-section-heading ss-heading-light">
+          <span class="ss-eyebrow">THE KNOWLEDGE HUB / 04</span>
+          <h2>Small facts.<br><span>Smarter habits.</span></h2>
+          <p>
+            Explore practical waste knowledge and test what
+            you know with a quick interactive challenge.
+          </p>
+        </div>
+
+        <div class="ss-knowledge-grid">
+
+          <article class="ss-knowledge-card ss-fact-card">
+            <span class="ss-knowledge-number">DID YOU KNOW? / 01</span>
+            <div class="ss-fact-symbol">↻</div>
+            <h3>Recycling starts with sorting.</h3>
+            <p>
+              Keeping different materials separated can help
+              reduce contamination in recycling streams.
+            </p>
+            <a href="guide.html">Explore the waste guide ↗</a>
+          </article>
+
+          <article class="ss-knowledge-card ss-quiz-card">
+            <span class="ss-knowledge-number">QUICK KNOWLEDGE CHECK / 02</span>
+            <h3>Test your recycling knowledge.</h3>
+            <p id="ss-quiz-question">
+              Why should recyclable paper be kept dry?
+            </p>
+
+            <div class="ss-quiz-options" id="ss-quiz-options">
+              <button data-answer="wrong">It becomes heavier</button>
+              <button data-answer="correct">Wet paper can be harder to recycle</button>
+              <button data-answer="wrong">It changes colour</button>
+            </div>
+
+            <div id="ss-quiz-feedback" aria-live="polite">
+              Choose an answer to reveal the explanation.
+            </div>
+
+            <button id="ss-quiz-next" class="ss-quiz-next" hidden>
+              Try another question ↗
+            </button>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PLATFORM FEATURES -->
+    <section class="ss-section">
+      <div class="ss-container">
+
+        <div class="ss-section-heading">
+          <span class="ss-eyebrow">THE SORTSMART ECOSYSTEM / 05</span>
+          <h2>One platform.<br><span>More ways to learn.</span></h2>
+          <p>
+            Move from identifying an item to understanding
+            the bigger picture.
+          </p>
+        </div>
+
+        <div class="ss-feature-grid">
+
+          <a href="scanner.html" class="ss-feature-card">
+            <span class="ss-feature-icon">✦</span>
+            <span class="ss-feature-index">01 / RECOGNITION</span>
+            <h3>AI Scanner</h3>
+            <p>Analyse household item photographs and explore predicted categories.</p>
+            <span class="ss-feature-link">Explore scanner ↗</span>
+          </a>
+
+          <a href="guide.html" class="ss-feature-card">
+            <span class="ss-feature-icon">◈</span>
+            <span class="ss-feature-index">02 / KNOWLEDGE</span>
+            <h3>Disposal Guide</h3>
+            <p>Discover material information and practical disposal guidance.</p>
+            <span class="ss-feature-link">Explore guide ↗</span>
+          </a>
+
+          <a href="dashboard.html" class="ss-feature-card">
+            <span class="ss-feature-icon">▥</span>
+            <span class="ss-feature-index">03 / INSIGHTS</span>
+            <h3>Impact Dashboard</h3>
+            <p>Review your recorded scanning activity and category insights.</p>
+            <span class="ss-feature-link">View dashboard ↗</span>
+          </a>
+
+          <a href="assistant.html" class="ss-feature-card">
+            <span class="ss-feature-icon">✧</span>
+            <span class="ss-feature-index">04 / ASSISTANCE</span>
+            <h3>AI Assistant</h3>
+            <p>Ask questions and explore waste-related information with your assistant.</p>
+            <span class="ss-feature-link">Meet your assistant ↗</span>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="ss-final-section">
+      <div class="ss-container">
+        <div class="ss-final-card">
+          <div class="ss-final-decoration">✳</div>
+          <span class="ss-eyebrow">THE NEXT STEP STARTS HERE</span>
+          <h2>Make every item<br><span>an opportunity to learn.</span></h2>
+          <p>
+            Start with one photograph. Discover what an everyday
+            item is made of and explore a smarter next step.
+          </p>
+          <a href="scanner.html" class="ss-btn ss-btn-white">
+            Start identifying ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,1289 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Discover the vision, technology and responsible approach behind SortSmart AI — making everyday waste identification easier to understand.">
+
+  <meta name="theme-color" content="#f6f9f6">
+
+  <title>About SortSmart AI | Our Vision & Approach</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+
+  <script src="js/common.js" defer></script>
+
+  <style>
+    /* =====================================================
+       SORTSMART AI — ABOUT PAGE
+       Clean editorial design | Compact spacing
+    ===================================================== */
+
+    .about-page {
+      --about-bg: #f6f9f6;
+      --about-dark: #123d2c;
+      --about-green: #16784e;
+      --about-muted: #718078;
+      --about-line: #dfe8e1;
+
+      background: var(--about-bg);
+      color: var(--about-dark);
+      overflow: hidden;
+    }
+
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+      box-sizing: border-box;
+    }
+
+    .about-container {
+      width: min(1380px, 86%);
+      margin: 0 auto;
+    }
+
+    .about-page h1,
+    .about-page h2,
+    .about-page h3,
+    .about-page p {
+      margin-top: 0;
+    }
+
+    .about-page h1,
+    .about-page h2,
+    .about-page h3 {
+      color: var(--about-dark);
+      letter-spacing: -0.045em;
+    }
+
+    .about-page p {
+      color: var(--about-muted);
+      line-height: 1.8;
+    }
+
+    .about-page a {
+      text-decoration: none;
+    }
+
+    .about-eyebrow,
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--about-green);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .section-eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #32a875;
+    }
+
+    /* HERO */
+
+    .about-hero {
+      position: relative;
+      padding: 85px 0 48px;
+      background:
+        radial-gradient(
+          ellipse at 88% 15%,
+          rgba(65, 157, 105, 0.10),
+          transparent 38%
+        ),
+        var(--about-bg);
+    }
+
+    .about-hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1100px;
+    }
+
+    .about-hero h1 {
+      max-width: 1000px;
+      margin: 23px 0 18px;
+      font-size: clamp(47px, 6.7vw, 88px);
+      line-height: 1.04;
+      font-weight: 800;
+    }
+
+    .about-hero h1 span {
+      display: block;
+      color: var(--about-green);
+    }
+
+    .about-hero-description {
+      max-width: 650px;
+      margin-bottom: 0;
+      font-size: 16px;
+    }
+
+    .about-hero-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 25px;
+    }
+
+    .about-primary-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 49px;
+      padding: 0 23px;
+      border-radius: 7px;
+      background: var(--about-dark);
+      color: #fff !important;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background 0.25s ease, transform 0.25s ease;
+    }
+
+    .about-primary-btn:hover {
+      background: var(--about-green);
+      transform: translateY(-2px);
+    }
+
+    .about-secondary-link {
+      color: var(--about-dark);
+      font-size: 13px;
+      font-weight: 700;
+      transition: color 0.2s ease;
+    }
+
+    .about-secondary-link:hover {
+      color: var(--about-green);
+    }
+
+
+/* HERO IMAGE AND ANIMATION */
+
+.about-hero-inner {
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.about-hero-image {
+  height: 390px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #dce9df;
+}
+
+.about-hero-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  animation: aboutHeroZoom 12s ease-in-out infinite alternate;
+  transition: transform 0.5s ease;
+}
+
+.about-hero-image:hover img {
+  transform: scale(1.09);
+}
+
+@keyframes aboutHeroZoom {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.09);
+  }
+}
+
+.about-hero-content {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .about-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .about-hero-image {
+    height: 250px;
+  }
+}
+
+
+    /* FEATURE IMAGE */
+.about-image-section {
+  width: 100%;
+  padding: 10px 0 38px;
+}
+
+.about-image-wrap {
+  position: relative;
+  width: min(1380px, 86%);
+  height: 290px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 15px;
+  background: #dce9df;
+}
+
+.about-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about-image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px 28px;
+  background: linear-gradient(0deg, rgba(8,37,24,.65), transparent 65%);
+}
+
+.about-image-caption span {
+  display: block;
+  margin-bottom: 6px;
+  color: #b9e8c8;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .13em;
+}
+
+.about-image-caption h2 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(19px, 2.5vw, 27px);
+  line-height: 1.2;
+}
+
+@media (max-width: 760px) {
+  .about-image-wrap {
+    height: 220px;
+  }
+
+  .about-image-overlay {
+    padding: 18px;
+  }
+}
+   
+    /* GENERAL SECTIONS */
+
+    .about-section {
+      padding: 57px 0;
+      border-top: 1px solid var(--about-line);
+    }
+
+    /* VISION */
+
+    .about-intro {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .about-intro h2 {
+      max-width: 570px;
+      margin: 19px 0 0;
+      font-size: clamp(38px, 4.8vw, 59px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .about-intro-copy {
+      max-width: 550px;
+      font-size: 14px;
+    }
+
+    .about-intro-copy p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* CHALLENGE */
+
+    .about-challenge {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      align-items: center;
+      gap: 60px;
+    }
+
+    .about-challenge-copy h2 {
+      max-width: 680px;
+      margin: 20px 0;
+      font-size: clamp(37px, 4.4vw, 57px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .about-challenge-copy p {
+      max-width: 640px;
+      margin-bottom: 11px;
+      font-size: 13px;
+    }
+
+    .about-visual {
+      position: relative;
+      display: flex;
+      min-height: 300px;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      padding: 32px;
+      border-radius: 18px;
+      background:
+        radial-gradient(
+          circle at 85% 20%,
+          rgba(87, 190, 132, 0.17),
+          transparent 40%
+        ),
+        linear-gradient(135deg, #164c35, #0b3022);
+      box-shadow: 0 18px 40px rgba(14, 57, 38, 0.10);
+      isolation: isolate;
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      width: 270px;
+      height: 270px;
+      right: -100px;
+      bottom: -125px;
+      border: 1px solid rgba(145, 224, 177, 0.2);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .about-visual::after {
+      content: "";
+      position: absolute;
+      width: 175px;
+      height: 175px;
+      right: -50px;
+      bottom: -80px;
+      border: 1px solid rgba(145, 224, 177, 0.2);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .about-visual-label {
+      color: #a9e2bf;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+    }
+
+    .about-visual-symbol {
+      display: grid;
+      width: 55px;
+      height: 55px;
+      place-items: center;
+      border: 1px solid rgba(150, 229, 182, 0.55);
+      border-radius: 14px;
+      color: #8ee0b0;
+      font-size: 34px;
+    }
+
+    .about-visual h3 {
+      margin: 0 0 8px;
+      color: #fff;
+      font-size: clamp(26px, 3vw, 35px);
+      line-height: 1.2;
+    }
+
+    .about-visual p {
+      margin: 0;
+      color: #c1dfcc;
+      font-size: 12px;
+    }
+
+    /* APPROACH */
+
+    .about-approach-heading {
+      max-width: 750px;
+      margin-bottom: 30px;
+    }
+
+    .about-approach-heading h2 {
+      margin: 18px 0 10px;
+      font-size: clamp(36px, 4.8vw, 58px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .about-approach-heading p {
+      font-size: 14px;
+    }
+
+    .about-feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 17px;
+    }
+
+    .about-feature-card {
+      min-height: 265px;
+      padding: 27px;
+      border: 1px solid var(--about-line);
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.72);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .about-feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 14px 32px rgba(25, 77, 49, 0.08);
+    }
+
+    .about-feature-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 29px;
+    }
+
+    .about-feature-number {
+      color: #8b9c91;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+    }
+
+    .about-feature-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 12px;
+      background: #e5f2e9;
+      color: var(--about-green);
+      font-size: 22px;
+    }
+
+    .about-feature-card h3 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .about-feature-card p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* CATEGORIES */
+
+    .about-categories {
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      align-items: center;
+      gap: 65px;
+      padding: 58px 0;
+      border-top: 1px solid var(--about-line);
+      border-bottom: 1px solid var(--about-line);
+    }
+
+    .about-categories h2 {
+      margin: 19px 0 13px;
+      font-size: clamp(36px, 4.4vw, 55px);
+      line-height: 1.1;
+      font-weight: 800;
+    }
+
+    .about-categories p {
+      max-width: 490px;
+      font-size: 13px;
+    }
+
+    .about-category-list {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+    }
+
+    .about-category-list span {
+      display: flex;
+      align-items: center;
+      min-height: 49px;
+      padding: 0 14px;
+      border: 1px solid var(--about-line);
+      border-radius: 7px;
+      background: #fff;
+      color: var(--about-dark);
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .about-category-list span::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      flex-shrink: 0;
+      margin-right: 10px;
+      border-radius: 50%;
+      background: #32a875;
+    }
+
+    .about-category-list span:hover {
+      border-color: #9bc9aa;
+      background: #f0f8f2;
+    }
+
+    /* PRINCIPLES */
+
+    .about-principles-heading {
+      max-width: 770px;
+      margin-bottom: 32px;
+    }
+
+    .about-principles-heading h2 {
+      margin: 18px 0 0;
+      font-size: clamp(36px, 4.4vw, 55px);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .about-principle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .about-principle {
+      padding-top: 19px;
+      border-top: 2px solid #b9d7c3;
+    }
+
+    .about-principle h3 {
+      margin-bottom: 9px;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .about-principle p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    /* DISCLAIMER */
+
+    .about-disclaimer {
+      display: flex;
+      align-items: flex-start;
+      gap: 17px;
+      padding: 23px;
+      border: 1px solid #d6e7da;
+      border-radius: 11px;
+      background: #edf5ef;
+    }
+
+    .about-disclaimer-icon {
+      display: grid;
+      width: 35px;
+      height: 35px;
+      flex-shrink: 0;
+      place-items: center;
+      border-radius: 50%;
+      background: #d9ebdf;
+      color: var(--about-green);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .about-disclaimer h3 {
+      margin: 2px 0 7px;
+      font-size: 15px;
+    }
+
+    .about-disclaimer p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    /* FINAL CTA */
+
+    .about-cta {
+      position: relative;
+      overflow: hidden;
+      margin: 55px 0 65px;
+      padding: 55px 35px;
+      border-radius: 18px;
+      background:
+        radial-gradient(
+          circle at 90% 15%,
+          rgba(100, 191, 135, 0.17),
+          transparent 36%
+        ),
+        #123d2c;
+      text-align: center;
+      isolation: isolate;
+    }
+
+    .about-cta::before {
+      content: "";
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      top: -180px;
+      left: -100px;
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 50%;
+      z-index: -1;
+    }
+
+    .about-cta .section-eyebrow {
+      color: #a8dfba;
+    }
+
+    .about-cta h2 {
+      margin: 18px 0 11px;
+      color: white;
+      font-size: clamp(34px, 4.8vw, 55px);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .about-cta p {
+      max-width: 520px;
+      margin: 0 auto 23px;
+      color: #c4dbcb;
+      font-size: 13px;
+    }
+
+    .about-cta .about-primary-btn {
+      background: #e5f4e9;
+      color: #123d2c !important;
+    }
+
+    .about-cta .about-primary-btn:hover {
+      background: white;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 1000px) {
+      .about-container,
+      .about-image-wrap {
+        width: 90%;
+      }
+
+      .about-intro,
+      .about-challenge,
+      .about-categories {
+        gap: 35px;
+      }
+
+      .about-feature-card {
+        padding: 23px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .about-container,
+      .about-image-wrap {
+        width: 90%;
+      }
+
+      .about-hero {
+        padding: 65px 0 38px;
+      }
+
+      .about-hero h1 {
+        font-size: clamp(42px, 10vw, 65px);
+      }
+
+      .about-hero-description {
+        font-size: 14px;
+      }
+
+      .about-image-section {
+        padding: 10px 0 35px;
+      }
+
+      .about-image-wrap {
+        height: 255px;
+      }
+
+      .about-image-overlay {
+        padding: 22px;
+      }
+
+      .about-section {
+        padding: 43px 0;
+      }
+
+      .about-intro,
+      .about-challenge,
+      .about-categories {
+        grid-template-columns: 1fr;
+        gap: 23px;
+      }
+
+      .about-intro h2,
+      .about-challenge-copy h2,
+      .about-categories h2 {
+        font-size: 40px;
+      }
+
+      .about-visual {
+        min-height: 270px;
+      }
+
+      .about-feature-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .about-feature-card {
+        min-height: auto;
+      }
+
+      .about-feature-top {
+        margin-bottom: 20px;
+      }
+
+      .about-categories {
+        padding: 43px 0;
+      }
+
+      .about-principle-grid {
+        grid-template-columns: 1fr;
+        gap: 23px;
+      }
+
+      .about-cta {
+        margin: 40px 0 48px;
+        padding: 45px 22px;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .about-hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .about-category-list {
+        gap: 7px;
+      }
+
+      .about-category-list span {
+        min-height: 45px;
+        padding: 0 10px;
+        font-size: 11px;
+      }
+
+      .about-disclaimer {
+        padding: 18px;
+        gap: 12px;
+      }
+    }
+     
+/* SORTSMART — PREMIUM IMAGE ZOOM EFFECT */
+
+.about-hero-image,
+.about-image-wrap {
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.about-hero-image img,
+.about-main-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sortSmartImageZoom 7s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: filter 0.5s ease;
+}
+
+@keyframes sortSmartImageZoom {
+  0% {
+    transform: scale(1);
+  }
+
+  100% {
+    transform: scale(1.15);
+  }
+}
+
+/* Stronger zoom on hover */
+.about-hero-image:hover img,
+.about-image-wrap:hover .about-main-image {
+  animation-play-state: paused;
+  transform: scale(1.2);
+  filter: brightness(1.05);
+}
+
+/* Refined image presentation */
+.about-hero-image,
+.about-image-wrap {
+  box-shadow: 0 12px 35px rgba(20, 60, 38, 0.12);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-hero-image img,
+  .about-main-image {
+    animation: none;
+  }
+}
+
+
+/* PRINCIPLE CARDS — GREEN OUTLINE HOVER */
+
+.about-principle {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border: 1px solid var(--about-line);
+  border-radius: 16px;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease,
+    transform 0.35s ease;
+}
+
+/* Animated green outline */
+.about-principle::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #168653;
+  border-radius: inherit;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.about-principle:hover {
+  transform: translateY(-5px);
+  border-color: #168653;
+  box-shadow: 0 10px 28px rgba(22, 134, 83, 0.12);
+}
+
+.about-principle:hover::before {
+  opacity: 1;
+}
+
+/* Smooth heading transition */
+.about-principle h3 {
+  transition: color 0.3s ease;
+}
+
+.about-principle:hover h3 {
+  color: #168653;
+}
+
+/* Mobile and touch devices */
+@media (hover: none) {
+  .about-principle:active {
+    border-color: #168653;
+  }
+}
+
+/* Keep descriptions visible on touch devices */
+@media (hover: none) {
+  .about-principle p {
+    opacity: 1;
+    max-height: 150px;
+    transform: none;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+  <div data-site-header></div>
+
+  <main class="about-page">
+
+    <!-- HERO -->
+    
+<!-- HERO -->
+<section class="about-hero">
+  <div class="about-container about-hero-inner">
+
+    <div class="about-hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1000&q=85"
+        alt="Sustainable recycling and waste management"
+        loading="eager"
+      >
+    </div>
+
+    <div class="about-hero-content">
+
+      <span class="about-eyebrow">
+        ABOUT SORTSMART AI
+      </span>
+
+      <h1>
+        Rethinking how we
+        <span>understand waste.</span>
+      </h1>
+
+      <p class="about-hero-description">
+        Making everyday waste identification more accessible
+        through image recognition, practical disposal guidance
+        and responsible artificial intelligence.
+      </p>
+
+      <div class="about-hero-actions">
+
+        <a href="scanner.html" class="about-primary-btn">
+          Explore the AI Scanner <span>→</span>
+        </a>
+
+        <a href="#our-approach" class="about-secondary-link">
+          Discover our approach ↓
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+</section>
+
+    
+<!-- FEATURE IMAGE -->
+<section class="about-image-section">
+  <div class="about-image-wrap">
+
+    <img
+      class="about-main-image"
+      src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1800&q=85"
+      alt="Recycling and sustainable waste management"
+      loading="lazy"
+    >
+
+    <div class="about-image-overlay">
+      <div class="about-image-caption">
+        <span>THE SORTSMART APPROACH</span>
+        <h2>Smarter sorting. Better choices.</h2>
+      </div>
+    </div>
+
+  </div>
+</section>
+    <div class="about-container">
+
+      <!-- 01 VISION -->
+      <section class="about-section about-intro">
+
+        <div>
+          <span class="section-eyebrow">01 / THE VISION</span>
+
+          <h2>
+            Small decisions.<br>
+            Better awareness.
+          </h2>
+        </div>
+
+        <div class="about-intro-copy">
+          <p>
+            SortSmart AI aims to make household waste information
+            easier to understand and access. By combining image
+            classification with practical educational guidance,
+            it helps users explore what everyday items are made
+            of and how they may be sorted.
+          </p>
+
+          <p>
+            The goal is simple: make useful information easier
+            to access so that better-informed decisions can
+            begin with everyday objects.
+          </p>
+        </div>
+
+      </section>
+
+      <!-- 02 CHALLENGE -->
+      <section class="about-section about-challenge">
+
+        <div class="about-challenge-copy">
+
+          <span class="section-eyebrow">02 / THE CHALLENGE</span>
+
+          <h2>
+            Waste is not always easy to identify.
+          </h2>
+
+          <p>
+            Everyday objects are made from different materials.
+            Some look alike, some combine multiple materials,
+            and their correct disposal is not always obvious.
+          </p>
+
+          <p>
+            Disposal rules can also differ between locations.
+            Finding useful information should not have to be
+            complicated.
+          </p>
+
+        </div>
+
+        <div class="about-visual">
+
+          <span class="about-visual-label">
+            THE SORTSMART APPROACH
+          </span>
+
+          <div class="about-visual-symbol">◇</div>
+
+          <div>
+            <h3>
+              From recognition<br>
+              to understanding.
+            </h3>
+
+            <p>
+              Identify. Learn. Make informed decisions.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- 03 APPROACH -->
+      <section class="about-section" id="our-approach">
+
+        <div class="about-approach-heading">
+
+          <span class="section-eyebrow">
+            03 / HOW WE APPROACH IT
+          </span>
+
+          <h2>
+            Three parts of one experience.
+          </h2>
+
+          <p>
+            Technology and information working together
+            to make waste identification more understandable.
+          </p>
+
+        </div>
+
+        <div class="about-feature-grid">
+
+          <article class="about-feature-card">
+
+            <div class="about-feature-top">
+              <span class="about-feature-number">01 / RECOGNISE</span>
+              <span class="about-feature-icon">⌕</span>
+            </div>
+
+            <h3>AI Recognition</h3>
+
+            <p>
+              A trained image-classification model analyses
+              uploaded images and predicts one of seven
+              supported waste categories.
+            </p>
+
+          </article>
+
+          <article class="about-feature-card">
+
+            <div class="about-feature-top">
+              <span class="about-feature-number">02 / UNDERSTAND</span>
+              <span class="about-feature-icon">▤</span>
+            </div>
+
+            <h3>Practical Guidance</h3>
+
+            <p>
+              Educational material information helps users
+              understand common waste categories and
+              disposal considerations.
+            </p>
+
+          </article>
+
+          <article class="about-feature-card">
+
+            <div class="about-feature-top">
+              <span class="about-feature-number">03 / INTERPRET</span>
+              <span class="about-feature-icon">◎</span>
+            </div>
+
+            <h3>Responsible AI</h3>
+
+            <p>
+              Confidence scores and transparent limitations
+              help users interpret predictions instead of
+              treating them as certainty.
+            </p>
+
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- 04 CATEGORIES -->
+      <section class="about-categories">
+
+        <div>
+
+          <span class="section-eyebrow">
+            04 / SUPPORTED MATERIAL CATEGORIES
+          </span>
+
+          <h2>
+            Seven categories.<br>
+            One clearer starting point.
+          </h2>
+
+          <p>
+            SortSmart's current image-classification model
+            is trained to recognise these seven categories.
+            Each provides a starting point for exploring
+            everyday waste materials.
+          </p>
+
+        </div>
+
+        <div class="about-category-list">
+
+          <span>Cardboard</span>
+          <span>Paper</span>
+          <span>Glass</span>
+          <span>Metal</span>
+          <span>Plastic</span>
+          <span>Organic</span>
+          <span>Trash</span>
+
+        </div>
+
+      </section>
+
+      <!-- 05 PRINCIPLES -->
+      <section class="about-section">
+
+        <div class="about-principles-heading">
+
+          <span class="section-eyebrow">
+            05 / OUR PRINCIPLES
+          </span>
+
+          <h2>
+            Useful technology.<br>
+            Honest information.
+          </h2>
+
+        </div>
+
+        <div class="about-principle-grid">
+
+          <article class="about-principle">
+            <h3>Clarity</h3>
+            <p>
+              Present information in a straightforward,
+              accessible way that makes complex topics
+              easier to understand.
+            </p>
+          </article>
+
+          <article class="about-principle">
+            <h3>Transparency</h3>
+            <p>
+              Make model uncertainty and limitations
+              understandable rather than presenting
+              predictions as guaranteed results.
+            </p>
+          </article>
+
+          <article class="about-principle">
+            <h3>Responsibility</h3>
+            <p>
+              Encourage users to verify materials and
+              follow the appropriate local disposal rules.
+            </p>
+          </article>
+
+        </div>
+
+      </section>
+
+      <!-- IMPORTANT INFORMATION -->
+      <section class="about-section">
+
+        <div class="about-disclaimer">
+
+          <span class="about-disclaimer-icon">i</span>
+
+          <div>
+            <h3>
+              Designed to inform, not replace local guidance.
+            </h3>
+
+            <p>
+              AI predictions may be incorrect, and the model
+              may not recognise every item. Disposal
+              recommendations depend on local waste-management
+              facilities and regulations. Always verify the
+              appropriate local instructions.
+            </p>
+          </div>
+
+        </div>
+
+      </section>
+
+      <!-- FINAL CTA -->
+      <section class="about-cta">
+
+        <span class="section-eyebrow">
+          DISCOVER SORTSMART
+        </span>
+
+        <h2>
+          Make your next scan count.
+        </h2>
+
+        <p>
+          Explore image recognition and learn more about
+          the materials behind everyday objects.
+        </p>
+
+        <a href="scanner.html" class="about-primary-btn">
+          Try the AI Scanner <span>→</span>
+        </a>
+
+      </section>
+
+    </div>
+
+  </main>
+
+  <div data-site-footer></div>
+
+</body>
+</html>

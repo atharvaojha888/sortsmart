@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover how SortSmart AI analyses household waste images, recognises materials and provides smarter disposal guidance.">
+  <meta name="theme-color" content="#168653">
+
+  <title>How It Works | SortSmart AI</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+
+<body class="how-page">
+
+  <div data-site-header></div>
+
+  ```html
+<main class="dashboard-page">
+
+  <!-- DASHBOARD HERO -->
+  <section class="how-hero dashboard-hero">
+    <div class="how-hero-inner">
+
+      <div class="how-hero-content">
+        <span class="how-eyebrow">YOUR SORTSMART ACTIVITY</span>
+
+        <h1>
+          Your waste data.
+          <span>Clearer insights.</span>
+        </h1>
+
+        <p>
+          Explore your recorded scans, track category predictions
+          and understand your SortSmart activity at a glance.
+        </p>
+
+        <div class="how-hero-actions">
+          <a href="scanner.html" class="how-primary-btn">
+            Scan an item <span>→</span>
+          </a>
+
+          <a href="#dashboard-stats" class="how-text-link">
+            View your activity ↓
+          </a>
+        </div>
+
+        <div class="how-hero-note">
+          <span class="how-status-dot"></span>
+          Your recorded SortSmart scan activity
+        </div>
+      </div>
+
+      <div class="how-hero-visual">
+        <img
+          src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1100&q=85"
+          alt="Organised recycling materials and sustainable waste management"
+          loading="eager"
+        >
+
+        <div class="how-floating-card how-card-top">
+          <span class="how-card-icon">✦</span>
+          <div>
+            <strong>Scan activity</strong>
+            <small>Your recorded predictions</small>
+          </div>
+        </div>
+
+        <div class="how-floating-card how-card-bottom">
+          <span class="how-result-check">✓</span>
+          <div>
+            <strong>Seven waste categories</strong>
+            <small>Explore your identification data</small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- DASHBOARD STATISTICS -->
+  <section class="dashboard-content" id="dashboard-stats">
+
+    <div class="dashboard-stats">
+      <article class="card stat-card">
+        <h2>Total Scans</h2>
+        <p id="totalScans">0</p>
+        <span>Images analysed</span>
+      </article>
+
+      <article class="card stat-card">
+        <h2>Categories Identified</h2>
+        <p id="categoriesIdentified">0</p>
+        <span>Categories with recorded identifications</span>
+      </article>
+
+      <article class="card stat-card">
+        <h2>Top Category</h2>
+        <p id="topCategory">—</p>
+        <span>Most frequently identified category</span>
+      </article>
+    </div>
+
+    <section class="settings-group">
+      <div class="section-heading">
+        <h2>Waste Category Breakdown</h2>
+        <p>
+          Explore the distribution of your recorded category identifications.
+        </p>
+      </div>
+
+      <div id="categoryBreakdown" class="category-breakdown">
+        <p>No scan data recorded yet. Start by scanning an item!</p>
+      </div>
+    </section>
+
+    <section class="card dashboard-note">
+      <h2>Understanding Your Dashboard</h2>
+      <p>
+        These statistics describe your activity within SortSmart AI.
+        They do not measure the amount of waste recycled or the
+        environmental impact of your actions.
+      </p>
+      <p>
+        Low-confidence predictions are included in the total scan
+        count, but not in the identified category breakdown.
+      </p>
+    </section>
+
+    <section class="page-actions">
+      <h2>Ready for another scan?</h2>
+      <p>Upload another household item to explore its predicted category.</p>
+      <a href="scanner.html" class="btn">Scan an Item</a>
+    </section>
+
+  </section>
+</main>
+```
+
+  <div data-site-footer></div>
+
+  <script src="js/common.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+
+/* =========================================
+   SORTSMART AI — COMPLETE THEME SYSTEM
+   ========================================= */
+
+/* LIGHT THEME */
+
+:root {
+  color-scheme: light;
+
+  --ss-background: #f5faf7;
+  --ss-surface: #ffffff;
+  --ss-text: #183329;
+  --ss-muted: #718078;
+  --ss-border: #dce9e1;
+  --ss-primary: #168653;
+  --ss-primary-dark: #086b40;
+  --ss-shadow: 0 8px 28px rgba(20, 80, 50, 0.08);
+}
+
+/* DARK THEME */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #101b16;
+  --surface: #192820;
+  --text: #e9f4ed;
+  --muted: #a9b9ae;
+  --border: #304438;
+  --primary: #42c987;
+  --primary-dark: #25a86c;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+
+  --ss-background: #101b16;
+  --ss-surface: #192820;
+  --ss-text: #e9f4ed;
+  --ss-muted: #a9b9ae;
+  --ss-border: #304438;
+  --ss-primary: #42c987;
+  --ss-primary-dark: #25a86c;
+  --ss-shadow: 0 8px 28px rgba(0, 0, 0, 0.2);
+}
+
+/* PAGE */
+
+html[data-theme="dark"],
+html[data-theme="dark"] body {
+  background: var(--ss-background);
+  color: var(--ss-text);
+}
+
+/* TEXT */
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4 {
+  color: var(--ss-text);
+}
+
+html[data-theme="dark"] p,
+html[data-theme="dark"] li {
+  color: var(--ss-muted);
+}
+
+/* HEADER */
+
+html[data-theme="dark"] .site-header {
+  background: var(--ss-surface);
+  border-color: var(--ss-border);
+}
+
+html[data-theme="dark"] .nav-links a {
+  color: var(--ss-text);
+}
+
+html[data-theme="dark"] .logo span {
+  color: var(--ss-text);
+}
+
+/* NAVIGATION BUTTON — FIXED */
+
+html[data-theme="dark"] .site-header button[data-theme-toggle],
+html[data-theme="dark"] .site-header .btn-outline {
+  background-color: #263d32 !important;
+  color: #ffffff !important;
+  border: 1px solid #527963 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+html[data-theme="dark"] .site-header button[data-theme-toggle]:hover,
+html[data-theme="dark"] .site-header .btn-outline:hover {
+  background-color: #365c46 !important;
+  color: #ffffff !important;
+  border-color: #72a987 !important;
+}
+
+/* APPEARANCE BUTTON */
+
+html[data-theme="dark"] button[data-theme-toggle] {
+  background-color: #263d32;
+  color: #ffffff;
+  border-color: #527963;
+}
+
+/* HERO */
+
+html[data-theme="dark"] .hero {
+  background: linear-gradient(135deg, #172d21, #101b16);
+}
+
+/* CARDS AND PANELS */
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .stat-card,
+html[data-theme="dark"] .assistant-box,
+html[data-theme="dark"] .assistant-message,
+html[data-theme="dark"] .result-box,
+html[data-theme="dark"] .scanner-box,
+html[data-theme="dark"] .category-breakdown,
+html[data-theme="dark"] .faq-item,
+html[data-theme="dark"] .settings-option,
+html[data-theme="dark"] .disposal-category,
+html[data-theme="dark"] .disposal-reminder {
+  background: var(--ss-surface);
+  border-color: var(--ss-border);
+  color: var(--ss-text);
+}
+
+/* DASHBOARD */
+
+html[data-theme="dark"] .dashboard-note {
+  background: #203a2b;
+  border-left-color: #49c887;
+}
+
+html[data-theme="dark"] .category-row-info {
+  color: var(--ss-text);
+}
+
+html[data-theme="dark"] .category-progress-track {
+  background: #344b3d;
+}
+
+/* FORMS */
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background: var(--ss-surface);
+  color: var(--ss-text);
+  border-color: #496653;
+}
+
+html[data-theme="dark"] input::placeholder,
+html[data-theme="dark"] textarea::placeholder {
+  color: var(--ss-muted);
+}
+
+html[data-theme="dark"] .scanner-note,
+html[data-theme="dark"] .disposal-note {
+  color: var(--ss-muted);
+}
+
+/* ASSISTANT */
+html[data-theme="dark"] #latestScanAssistant {
+  background: var(--ss-surface);
+  border: 1px solid var(--ss-border);
+  box-shadow: none;
+}
+
+html[data-theme="dark"] #latestScanAssistant h2,
+html[data-theme="dark"] #latestScanAssistant h3 {
+  color: #65d99a;
+}
+
+/* GENERAL OUTLINE BUTTONS */
+
+html[data-theme="dark"] .btn-outline {
+  color: var(--ss-primary);
+  border-color: var(--ss-primary);
+}
+
+html[data-theme="dark"] .btn-outline:hover {
+  background: var(--ss-primary);
+  color: #101b16;
+}
+
+/* CATEGORY LABELS */
+
+html[data-theme="dark"] .category-list span,
+html[data-theme="dark"] .disposal-category-type {
+  background: var(--ss-surface);
+  color: var(--ss-text);
+  border-color: var(--ss-border);
+}
+
+/* FOOTER */
+
+html[data-theme="dark"] .site-footer {
+  background: #09130e;
+  color: #e9f4ed;
+}
+
+/* TRANSITIONS */
+
+body,
+.card,
+.stat-card,
+.assistant-box,
+.assistant-message,
+.result-box,
+.scanner-box,
+input,
+select,
+textarea,
+.site-header,
+.site-footer,
+button {
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease;
+}

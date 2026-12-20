@@ -1,0 +1,1 @@
+{"tfjsVersion":"1.7.4","tmVersion":"2.4.19","packageVersion":"0.8.4-alpha2","packageName":"@teachablemachine/image","timeStamp":"2026-12-05T06:05:58.167Z","userMetadata":{},"modelName":"SortSmart2.0","labels":["Glass","Metal","Organic","Trash","Plastic","Paper","Cardboard"],"imageSize":224}
