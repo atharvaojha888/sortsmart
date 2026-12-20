@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SortSmart AI Green Impact Dashboard - Track your waste sorting activity and environmental impact.">
+    <title>Green Impact Dashboard | SortSmart AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+
+    <style>
+        .dashboard-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 22px 60px;
+        }
+
+        .dashboard-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .dashboard-heading h1 {
+            font-size: clamp(25px, 4vw, 36px);
+            margin: 0 0 8px;
+        }
+
+        .dashboard-heading p {
+            opacity: .75;
+            margin: 0;
+        }
+
+        .dashboard-date {
+            padding: 10px 15px;
+            border-radius: 10px;
+            background: var(--surface, #192820);
+            border: 1px solid var(--border, #304238);
+            font-size: 13px;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card, .dashboard-panel {
+            background: var(--surface, #192820);
+            border: 1px solid var(--border, #304238);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .stat-card .stat-icon {
+            font-size: 25px;
+            margin-bottom: 15px;
+        }
+
+        .stat-card .stat-label {
+            font-size: 13px;
+            opacity: .75;
+        }
+
+        .stat-card h2 {
+            font-size: 30px;
+            margin: 8px 0;
+        }
+
+        .stat-card small {
+            opacity: .65;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 20px;
+            margin-bottom: 22px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .panel-heading h2 {
+            font-size: 19px;
+            margin: 0;
+        }
+
+        .category-list {
+            display: grid;
+            gap: 17px;
+        }
+
+        .category-top {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: var(--background, #101b16);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0;
+            border-radius: 20px;
+            background: var(--primary, #42c987);
+            transition: width .5s ease;
+        }
+
+        .impact-number {
+            font-size: 34px;
+            font-weight: 700;
+            color: var(--primary, #42c987);
+            margin: 12px 0;
+        }
+
+        .impact-note {
+            font-size: 13px;
+            opacity: .7;
+            line-height: 1.6;
+        }
+
+        .impact-item {
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border, #304238);
+        }
+
+        .impact-item:last-child {
+            border-bottom: 0;
+        }
+
+        .impact-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .history-table-wrap {
+            overflow-x: auto;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 470px;
+            font-size: 13px;
+        }
+
+        .history-table th, .history-table td {
+            padding: 13px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border, #304238);
+        }
+
+        .history-table th {
+            opacity: .7;
+            font-weight: 600;
+        }
+
+        .category-tag {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: rgba(66, 201, 135, .13);
+            color: var(--primary, #42c987);
+            font-size: 12px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 12px;
+            opacity: .7;
+            line-height: 1.7;
+        }
+
+        .dashboard-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .dashboard-btn {
+            display: inline-block;
+            text-decoration: none;
+            padding: 11px 17px;
+            border-radius: 9px;
+            background: var(--primary, #168653);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .dashboard-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border, #304238);
+            color: inherit;
+        }
+
+        @media(max-width: 850px) {
+            .dashboard-stats {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 450px) {
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+            .dashboard-page {
+                padding: 25px 14px 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header data-site-header></header>
+
+    <main class="dashboard-page">
+
+        <section class="dashboard-heading">
+            <div>
+                <h1>Green Impact Dashboard 🌱</h1>
+                <p>Understand your waste sorting activity and track your positive impact.</p>
+            </div>
+            <div class="dashboard-date" id="dashboardDate">Loading date...</div>
+        </section>
+
+        <section class="dashboard-stats">
+
+            <article class="stat-card">
+                <div class="stat-icon">📸</div>
+                <div class="stat-label">Total Items Scanned</div>
+                <h2 id="totalScans">0</h2>
+                <small>Your recorded scans</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">♻️</div>
+                <div class="stat-label">Recyclable Items</div>
+                <h2 id="recyclableItems">0</h2>
+                <small>Paper, cardboard, glass and metal</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">🌿</div>
+                <div class="stat-label">Organic Items</div>
+                <h2 id="organicItems">0</h2>
+                <small>Recorded organic classifications</small>
+            </article>
+
+            <article class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-label">Sorting Coverage</div>
+                <h2 id="sortingCoverage">0%</h2>
+                <small>Recyclable and organic scans</small>
+            </article>
+
+        </section>
+
+        <section class="dashboard-grid">
+
+            <article class="dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Waste Category Breakdown</h2>
+                    <span>📊</span>
+                </div>
+
+                <div class="category-list" id="categoryBreakdown"></div>
+            </article>
+
+            <article class="dashboard-panel">
+                <div class="panel-heading">
+                    <h2>Your Green Impact</h2>
+                    <span>🌍</span>
+                </div>
+
+                <div class="impact-number" id="impactScore">0</div>
+                <p class="impact-note">
+                    Recyclable and organic items identified in your recorded scans.
+                    Correct disposal decisions can help reduce waste.
+                </p>
+
+                <div class="impact-item">
+                    <strong>♻️ Recycling awareness</strong>
+                    <span class="impact-note">Identify materials that may be recyclable.</span>
+                </div>
+
+                <div class="impact-item">
+                    <strong>🌱 Responsible disposal</strong>
+                    <span class="impact-note">Learn how different materials should be handled.</span>
+                </div>
+
+                <div class="impact-item">
+                    <strong>💡 Better decisions</strong>
+                    <span class="impact-note">Use classification guidance before disposing of an item.</span>
+                </div>
+            </article>
+
+        </section>
+
+        <section class="dashboard-panel">
+            <div class="panel-heading">
+                <h2>Recent Scan History</h2>
+                <span>🕒</span>
+            </div>
+
+            <div class="history-table-wrap">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Item</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyBody"></tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyHistory" hidden>
+                No scan history is available yet.<br>
+                Start scanning items to see your activity here.
+            </div>
+        </section>
+
+        <div class="dashboard-actions">
+            <a href="scanner.html" class="dashboard-btn">📷 Scan an Item</a>
+            <a href="guide.html" class="dashboard-btn secondary">View Disposal Guide</a>
+        </div>
+
+    </main>
+
+    <footer data-site-footer></footer>
+
+    <script src="js/common.js"></script>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const categories = [
+            "Cardboard", "Paper", "Glass", "Metal",
+            "Plastic", "Organic", "Trash"
+        ];
+
+        const recyclable = ["Cardboard", "Paper", "Glass", "Metal", "Plastic"];
+
+        document.getElementById("dashboardDate").textContent =
+            new Date().toLocaleDateString("en-IN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric"
+            });
+
+        function getHistory() {
+            try {
+                const raw = localStorage.getItem("sortsmart-scan-data");
+                if (!raw) return [];
+
+                const parsed = JSON.parse(raw);
+
+                if (Array.isArray(parsed)) return parsed;
+
+                if (parsed && Array.isArray(parsed.recentPredictions))
+                    return parsed.recentPredictions;
+
+                if (parsed && Array.isArray(parsed.history))
+                    return parsed.history;
+
+                if (parsed && Array.isArray(parsed.scans))
+                    return parsed.scans;
+
+                return [];
+            } catch (error) {
+                console.error("Dashboard history error:", error);
+                return [];
+            }
+        }
+
+        function getCategory(scan) {
+            if (!scan || typeof scan !== "object") return "Trash";
+
+            const possibleValues = [
+                scan.category,
+                scan.prediction,
+                scan.label,
+                scan.className,
+                scan.result,
+                scan.name
+            ];
+
+            for (const value of possibleValues) {
+                if (typeof value === "string") {
+                    const match = categories.find(
+                        category => category.toLowerCase() === value.trim().toLowerCase()
+                    );
+                    if (match) return match;
+                }
+            }
+
+            return "Trash";
+        }
+
+        function getItemName(scan) {
+            if (!scan || typeof scan !== "object") return "Scanned item";
+
+            return scan.itemName ||
+                   scan.item ||
+                   scan.fileName ||
+                   scan.filename ||
+                   scan.name ||
+                   "Scanned item";
+        }
+
+        function getDate(scan) {
+            if (!scan || typeof scan !== "object") return "Not recorded";
+
+            const value = scan.date || scan.timestamp || scan.time || scan.createdAt;
+            if (!value) return "Not recorded";
+
+            const date = new Date(value);
+            if (Number.isNaN(date.getTime())) return "Not recorded";
+
+            return date.toLocaleDateString("en-IN");
+        }
+
+        function renderDashboard() {
+            const history = getHistory();
+
+            const counts = {};
+            categories.forEach(category => counts[category] = 0);
+
+            history.forEach(scan => {
+                const category = getCategory(scan);
+                counts[category]++;
+            });
+
+            const total = history.length;
+            const recyclableCount = recyclable.reduce(
+                (sum, category) => sum + counts[category], 0
+            );
+            const organicCount = counts.Organic;
+            const coverage = total
+                ? Math.round(((recyclableCount + organicCount) / total) * 100)
+                : 0;
+
+            document.getElementById("totalScans").textContent = total;
+            document.getElementById("recyclableItems").textContent = recyclableCount;
+            document.getElementById("organicItems").textContent = organicCount;
+            document.getElementById("sortingCoverage").textContent = coverage + "%";
+            document.getElementById("impactScore").textContent =
+                recyclableCount + organicCount;
+
+            const breakdown = document.getElementById("categoryBreakdown");
+            breakdown.innerHTML = "";
+
+            categories.forEach(category => {
+                const percentage = total
+                    ? Math.round((counts[category] / total) * 100)
+                    : 0;
+
+                const row = document.createElement("div");
+                row.innerHTML = `
+                    <div class="category-top">
+                        <span>${category}</span>
+                        <span>${counts[category]} (${percentage}%)</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" style="width:${percentage}%"></div>
+                    </div>
+                `;
+                breakdown.appendChild(row);
+            });
+
+            const historyBody = document.getElementById("historyBody");
+            const emptyHistory = document.getElementById("emptyHistory");
+
+            historyBody.innerHTML = "";
+
+            if (!history.length) {
+                emptyHistory.hidden = false;
+                return;
+            }
+
+            emptyHistory.hidden = true;
+
+            history.slice(0, 10).forEach(scan => {
+                const row = document.createElement("tr");
+
+                const itemCell = document.createElement("td");
+                itemCell.textContent = getItemName(scan);
+
+                const categoryCell = document.createElement("td");
+                const tag = document.createElement("span");
+                tag.className = "category-tag";
+                tag.textContent = getCategory(scan);
+                categoryCell.appendChild(tag);
+
+                const dateCell = document.createElement("td");
+                dateCell.textContent = getDate(scan);
+
+                row.append(itemCell, categoryCell, dateCell);
+                historyBody.appendChild(row);
+            });
+        }
+
+        renderDashboard();
+
+        window.addEventListener("storage", function (event) {
+            if (event.key === "sortsmart-scan-data") renderDashboard();
+        });
+
+    });
+    </script>
+
+</body>
+</html>

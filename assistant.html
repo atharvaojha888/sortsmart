@@ -1,0 +1,455 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SortSmart AI Smart Confidence Assistant">
+    <title>Smart Confidence Assistant | SortSmart AI</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/themes.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <style>
+        .assistant-page {
+            max-width: 1050px;
+            margin: auto;
+            padding: 40px 22px 65px;
+        }
+
+        .assistant-heading {
+            margin-bottom: 30px;
+        }
+
+        .assistant-heading h1 {
+            font-size: clamp(26px, 4vw, 36px);
+            margin: 0 0 10px;
+        }
+
+        .assistant-heading p {
+            opacity: .75;
+            line-height: 1.6;
+        }
+
+        .assistant-card {
+            background: var(--surface, #192820);
+            border: 1px solid var(--border, #304238);
+            border-radius: 18px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .assistant-card h2 {
+            font-size: 20px;
+            margin: 0 0 18px;
+        }
+
+        .status-label {
+            display: inline-block;
+            border-radius: 30px;
+            padding: 7px 13px;
+            font-size: 12px;
+            font-weight: 600;
+            background: rgba(66,201,135,.13);
+            color: var(--primary, #42c987);
+            margin-bottom: 15px;
+        }
+
+        .prediction-name {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 5px 0 12px;
+        }
+
+        .confidence-number {
+            font-size: 35px;
+            font-weight: 700;
+            color: var(--primary, #42c987);
+        }
+
+        .confidence-track {
+            height: 10px;
+            background: var(--background, #101b16);
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 12px 0;
+        }
+
+        .confidence-fill {
+            width: 0;
+            height: 100%;
+            background: var(--primary, #42c987);
+            border-radius: 20px;
+            transition: width .5s ease;
+        }
+
+        .assistant-message {
+            line-height: 1.7;
+            opacity: .85;
+        }
+
+        .guidance-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .guidance-item {
+            padding: 16px;
+            border-radius: 12px;
+            background: var(--background, #101b16);
+            line-height: 1.6;
+        }
+
+        .guidance-item strong {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .assistant-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 22px;
+        }
+
+        .assistant-btn {
+            display: inline-block;
+            text-decoration: none;
+            background: var(--primary, #168653);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .assistant-btn.secondary {
+            background: transparent;
+            border: 1px solid var(--border, #304238);
+            color: inherit;
+        }
+
+        .notice {
+            border-left: 4px solid #d9a441;
+            padding: 14px 17px;
+            background: rgba(217,164,65,.09);
+            border-radius: 8px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 28px 10px;
+            line-height: 1.8;
+            opacity: .8;
+        }
+
+        .empty-state h2 {
+            margin-bottom: 10px;
+        }
+
+        @media(max-width: 550px) {
+            .assistant-page {
+                padding: 25px 14px 45px;
+            }
+
+            .assistant-card {
+                padding: 19px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header data-site-header></header>
+
+<main class="assistant-page">
+
+    <section class="assistant-heading">
+        <h1>Smart Confidence Assistant 🤖</h1>
+        <p>
+            Understand your AI predictions, interpret confidence levels,
+            and make more informed waste-disposal decisions.
+        </p>
+    </section>
+
+    <section class="assistant-card">
+
+        <div class="status-label">AI PREDICTION ANALYSIS</div>
+
+        <div id="predictionContent">
+            <div class="empty-state">
+                <h2>No recent prediction available</h2>
+                <p>Scan an item first to receive a personalised prediction analysis.</p>
+                <a href="scanner.html" class="assistant-btn">Scan an Item</a>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="assistant-card">
+        <h2>Understanding Confidence Levels</h2>
+
+        <div class="guidance-list">
+            <div class="guidance-item">
+                <strong>High confidence</strong>
+                The model has a strong preference for one of its trained categories.
+                Still check the item's material before disposal.
+            </div>
+
+            <div class="guidance-item">
+                <strong>Moderate confidence</strong>
+                The prediction may be uncertain. Check the item and compare it with
+                the disposal guide.
+            </div>
+
+            <div class="guidance-item">
+                <strong>Low confidence</strong>
+                The model may not recognise the item reliably. Avoid treating the
+                prediction as a confirmed classification.
+            </div>
+        </div>
+    </section>
+
+    <section class="assistant-card">
+        <h2>Responsible Disposal Guidance 🌱</h2>
+
+        <div id="disposalGuidance" class="guidance-list">
+            <div class="guidance-item">
+                <strong>Start with the material</strong>
+                Identify what the item is made from before deciding how to dispose of it.
+            </div>
+        </div>
+
+        <div class="assistant-actions">
+            <a href="scanner.html" class="assistant-btn">Scan Another Item</a>
+            <a href="guide.html" class="assistant-btn secondary">Open Disposal Guide</a>
+        </div>
+    </section>
+
+</main>
+
+<footer data-site-footer></footer>
+
+<script src="js/common.js"></script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const STORAGE_KEY = "sortsmart-scan-data";
+    const CONFIDENCE_LIMIT = 0.60;
+
+    const categoryGuidance = {
+        "Cardboard": "Keep cardboard clean and dry. Flatten it where possible and check local paper-recycling rules.",
+        "Paper": "Keep recyclable paper clean and dry. Separate it from food waste and other contaminated materials.",
+        "Glass": "Check local glass collection rules. Keep glass separate and follow safe handling instructions.",
+        "Metal": "Separate metal containers from general waste. Check local recycling requirements.",
+        "Plastic": "Check the plastic type and local recycling rules. Empty containers and follow local sorting instructions.",
+        "Organic": "Separate suitable food and garden waste for composting or an approved organic-waste collection service.",
+        "Trash": "This classification indicates general waste in the trained model. Check the item and local disposal rules before discarding it."
+    };
+
+    function getStoredData() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (error) {
+            console.error("Assistant storage error:", error);
+            return null;
+        }
+    }
+
+    function getLatestPrediction(data) {
+        if (!data) return null;
+
+        if (Array.isArray(data)) {
+            return data[0] || null;
+        }
+
+        if (Array.isArray(data.recentPredictions)) {
+            return data.recentPredictions[0] || null;
+        }
+
+        if (Array.isArray(data.history)) {
+            return data.history[0] || null;
+        }
+
+        if (Array.isArray(data.scans)) {
+            return data.scans[0] || null;
+        }
+
+        if (data.recentPredictions && typeof data.recentPredictions === "object") {
+            return data.recentPredictions;
+        }
+
+        if (data.category || data.prediction || data.label) {
+            return data;
+        }
+
+        return null;
+    }
+
+    function getCategory(prediction) {
+        const value = prediction.category ||
+                      prediction.prediction ||
+                      prediction.label ||
+                      prediction.className ||
+                      prediction.result ||
+                      "";
+
+        const categories = [
+            "Cardboard", "Paper", "Glass", "Metal",
+            "Plastic", "Organic", "Trash"
+        ];
+
+        return categories.find(
+            item => item.toLowerCase() === String(value).trim().toLowerCase()
+        ) || "Unknown";
+    }
+
+    function getConfidence(prediction) {
+        let value = prediction.confidence;
+
+        if (value === undefined) value = prediction.probability;
+        if (value === undefined) value = prediction.score;
+        if (value === undefined) value = prediction.percentage;
+
+        if (typeof value === "string") {
+            value = parseFloat(value.replace("%", ""));
+        }
+
+        if (typeof value !== "number" || !Number.isFinite(value)) {
+            return null;
+        }
+
+        if (value > 1 && value <= 100) {
+            value = value / 100;
+        }
+
+        return Math.max(0, Math.min(1, value));
+    }
+
+    function renderAssistant() {
+        const data = getStoredData();
+        const prediction = getLatestPrediction(data);
+        const content = document.getElementById("predictionContent");
+        const guidance = document.getElementById("disposalGuidance");
+
+        if (!prediction) {
+            content.innerHTML = `
+                <div class="empty-state">
+                    <h2>No recent prediction available</h2>
+                    <p>Scan an item first to receive your prediction analysis.</p>
+                    <a href="scanner.html" class="assistant-btn">Scan an Item</a>
+                </div>
+            `;
+
+            guidance.innerHTML = `
+                <div class="guidance-item">
+                    <strong>Identify the material</strong>
+                    Start by checking what the item is made from.
+                </div>
+            `;
+            return;
+        }
+
+        const category = getCategory(prediction);
+        const confidence = getConfidence(prediction);
+
+        let confidenceStatus = "Confidence unavailable";
+        let explanation = "The saved prediction does not contain a readable confidence value.";
+
+        if (confidence !== null) {
+            if (confidence >= 0.80) {
+                confidenceStatus = "High confidence";
+                explanation = "The model strongly favours this category. Verify the material before disposal.";
+            } else if (confidence >= CONFIDENCE_LIMIT) {
+                confidenceStatus = "Moderate confidence";
+                explanation = "The model favours this category, but checking the item is recommended.";
+            } else {
+                confidenceStatus = "Low confidence";
+                explanation = "The model is uncertain about this classification. Consider scanning a clearer image.";
+            }
+        }
+
+        const percent = confidence === null
+            ? null
+            : Math.round(confidence * 100);
+
+        const safeCategory = category === "Unknown"
+            ? "Unrecognised category"
+            : category;
+
+        content.replaceChildren();
+
+        const name = document.createElement("div");
+        name.className = "prediction-name";
+        name.textContent = safeCategory;
+
+        const status = document.createElement("div");
+        status.className = "status-label";
+        status.textContent = confidenceStatus;
+
+        content.appendChild(status);
+        content.appendChild(name);
+
+        if (percent !== null) {
+            const number = document.createElement("div");
+            number.className = "confidence-number";
+            number.textContent = percent + "%";
+
+            const track = document.createElement("div");
+            track.className = "confidence-track";
+
+            const fill = document.createElement("div");
+            fill.className = "confidence-fill";
+            fill.style.width = percent + "%";
+
+            track.appendChild(fill);
+            content.append(number, track);
+        }
+
+        const explanationText = document.createElement("p");
+        explanationText.className = "assistant-message";
+        explanationText.textContent = explanation;
+        content.appendChild(explanationText);
+
+        if (confidence !== null && confidence < CONFIDENCE_LIMIT) {
+            const notice = document.createElement("div");
+            notice.className = "notice";
+            notice.textContent =
+                "Recommendation: Do not rely on this prediction alone. Try a clearer image with the entire item visible.";
+            content.appendChild(notice);
+        }
+
+        const guidanceText = document.createElement("div");
+        guidanceText.className = "guidance-item";
+
+        const guidanceTitle = document.createElement("strong");
+        guidanceTitle.textContent = "Recommended disposal guidance";
+
+        const guidanceDescription = document.createElement("span");
+        guidanceDescription.textContent =
+            categoryGuidance[category] ||
+            "Check the item's material manually and consult your local disposal guidelines.";
+
+        guidanceText.append(guidanceTitle, guidanceDescription);
+        guidance.replaceChildren(guidanceText);
+    }
+
+    renderAssistant();
+
+    window.addEventListener("storage", function (event) {
+        if (event.key === STORAGE_KEY) {
+            renderAssistant();
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
